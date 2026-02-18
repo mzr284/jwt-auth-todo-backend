@@ -6,19 +6,19 @@ import 'dotenv/config'
 
 const router = express.Router()
 
-router.post('/register', async (req, res) => {
+router.post('/register',  (req, res) => {
     const body = req.body;
     const { username, password } = body;
     
     const hashedPassword = bcrypt.hashSync(password, 8)
 
     try{
-        const insertUser = await db.prepare(`INSERT INTO users (username, password)
+        const insertUser =  db.prepare(`INSERT INTO users (username, password)
             VALUES (?, ?)`)
         const result = insertUser.run(username, hashedPassword)
 
         const defaultTodo = "Hello :) insert your first todos"
-        const insertTodo = await db.prepare(`INSERT INTO todos (task, user_id)
+        const insertTodo =  db.prepare(`INSERT INTO todos (task, user_id)
             VALUES (?, ?)`)
         insertTodo.run(defaultTodo, result.lastInsertRowid)
         
@@ -33,7 +33,7 @@ router.post('/register', async (req, res) => {
     
 })
 
-router.post('/login', async (req, res) => {
+router.post('/login',  (req, res) => {
     
     const body = req.body;
     const {username, password} = body;
@@ -43,15 +43,15 @@ router.post('/login', async (req, res) => {
         const result = user.get(username)
 
         if(!result){
-            res.status(404).json({message: "This username not found"})
+            return res.status(404).json({message: "This username not found"})
         }
         
         const comparePassword = bcrypt.compareSync(password, result.password)
         if(!comparePassword){
-            res.status(401).json({message: "The password is wrong"})
+            return res.status(401).json({message: "The password is wrong"})
         }
 
-        const token = jwt.sign({id: result.lastInsertRowid}, process.env.
+        const token = jwt.sign({id: result.id}, process.env.
             JWT_SECRET, {expiresIn: "12h"})
         res.json({token}).status(200)
 

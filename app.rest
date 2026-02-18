@@ -3,7 +3,7 @@ POST http://localhost:8383/auth/register
 Content-Type: application/json
 
 {
-    "username": "mohammad",
+    "username": "ali",
     "password": "123123"
 }
 
@@ -12,6 +12,32 @@ POST http://localhost:8383/auth/login
 Content-Type: application/json
 
 {
-    "username": "mohammad",
+    "username": "ali",
     "password": "123123"
 }
+
+###
+GET http://localhost:8383/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzcxNDMxNTUzLCJleHAiOjE3NzE0NzQ3NTN9.VI2TxJKC9uIpovOhXo9iNe8nNgLdVNoCdWCh3-J0znU
+
+###
+POST http://localhost:8383/todos
+Content-Type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzcxNDMxNTUzLCJleHAiOjE3NzE0NzQ3NTN9.VI2TxJKC9uIpovOhXo9iNe8nNgLdVNoCdWCh3-J0znU
+
+{
+    "task": "go to the gym"
+}
+
+###
+PUT http://localhost:8383/todos/3
+Content-Type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzcxNDMxNTUzLCJleHAiOjE3NzE0NzQ3NTN9.VI2TxJKC9uIpovOhXo9iNe8nNgLdVNoCdWCh3-J0znU
+
+{
+    "completed": 1
+}
+
+###
+DELETE http://localhost:8383/todos/3
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzcxNDMxNTUzLCJleHAiOjE3NzE0NzQ3NTN9.VI2TxJKC9uIpovOhXo9iNe8nNgLdVNoCdWCh3-J0znU
