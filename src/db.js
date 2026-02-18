@@ -1,30 +1,23 @@
-import mysql from "mysql2/promise"
-import 'dotenv/config'
+import {DatabaseSync} from "node:sqlite"
+const db = new DatabaseSync(':memory:')
 
-const pool = mysql.createPool({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASS,
-    database: process.env.DB_NAME,
-    port: process.env.DB_PORT,
-})
-
-pool.query(`
-    CREATE TABLE IF NOT EXISTS users (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    username VARCHAR(40) UNIQUE NOT NULL,
-    password VARCHAR(100) NOT NULL
+db.exec(`
+    CREATE TABLE users(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE,
+        password TEXT
     )
 `)
 
-pool.query(`
-    CREATE TABLE IF NOT EXISTS todos (
-        id INT PRIMARY KEY AUTO_INCREMENT,
-        task VARCHAR(200),
-        user_id INT,
+db.exec(`
+    CREATE TABLE todos (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER,
+        task TEXT,
         completed BOOLEAN DEFAULT 0,
-        FOREIGN KEY (user_id) REFERENCES users
+        FOREIGN KEY(user_id) REFERENCES users(id)
     )
 `)
 
-export default pool;
+
+export default db;
